@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EcoUz</title>
+<script>window.onerror=function(m,u,l){var d=document.createElement("pre");d.style.cssText="color:#c00;white-space:pre-wrap;font-size:12px;padding:10px";d.textContent="XATO: "+m+" (qator "+l+")";document.body.insertBefore(d,document.body.firstChild)}</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:var(--tg-theme-bg-color,#f3f8f4);--cd:var(--tg-theme-secondary-bg-color,#fff);--tx:var(--tg-theme-text-color,#1f2a24);--ht:var(--tg-theme-hint-color,#6b7a72);--g:#1e8e5a;--dk:#0b3d2e;--bd:rgba(128,128,128,.25)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:76px}
+header{background:var(--dk);color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:22px}header small{color:#cfe8d8;display:block;margin-top:2px;font-size:12px}
+.pts{white-space:nowrap;flex-shrink:0;background:#f2a93b;color:#3b2a00;font-weight:700;padding:8px 14px;border-radius:20px}
+main{padding:14px}h2{font-size:17px;margin:14px 0 10px}
+.hero{background:linear-gradient(135deg,#0b3d2e,#1e8e5a);color:#fff;border-radius:18px;padding:18px;text-align:center}
+.hero small{color:#d7efe0}.coin{font-size:46px;font-weight:700;margin:4px 0}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:6px;margin:10px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:#f2a93b}
+.chip{display:inline-block;background:rgba(255,255,255,.18);border-radius:14px;padding:4px 12px;margin-top:10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.act,.ty{background:var(--cd);border:2px solid var(--bd);border-radius:14px;padding:12px 4px;text-align:center;font-size:13px;color:var(--tx)}
+.act span,.ty span{display:block;font-size:28px;margin-bottom:4px}.ty.on{border-color:var(--g)}
+.card{background:var(--cd);border-radius:14px;padding:14px;margin:12px 0;border:1px solid var(--bd)}
+.card p{margin:4px 0 0;font-size:14px;color:var(--ht)}.lk{cursor:pointer}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:16px;margin-bottom:10px}
+.b{width:100%;padding:13px;border:0;border-radius:12px;background:var(--g);color:#fff;font-size:16px;font-weight:600;margin-top:6px}
+.b.d{background:var(--dk)}.s{padding:9px 12px;border:0;border-radius:10px;background:var(--g);color:#fff;font-size:14px}
+button:disabled{opacity:.4}.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:12px;padding:3px 8px;border-radius:10px;background:rgba(30,142,90,.15);color:var(--g)}.tag.w{background:rgba(192,57,43,.15);color:#c0392b}
+.emp{color:var(--ht);text-align:center;padding:18px 0;font-size:14px}
+.ths{display:flex;gap:6px;margin-top:8px}.th{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.task{padding:6px 0;font-size:15px}.task.ok{color:var(--g)}
+.big{font-size:44px;font-weight:700;line-height:1}.sm{font-size:13px;color:var(--ht)}
+.x{background:none;border:0;color:#c0392b;font-size:18px}
+.bds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bg{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:10px 2px;text-align:center;font-size:11px}.bg span{font-size:26px;display:block}.bg.off{opacity:.35;filter:grayscale(1)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px}.stat b{display:block;font-size:24px;color:var(--g)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;border:0;background:none;color:var(--ht);padding:10px 0;font-size:11px}nav span{display:block;font-size:22px}nav .on{color:var(--g);font-weight:700}
+.av{width:84px;height:84px;border-radius:50%;object-fit:cover;background:rgba(128,128,128,.2);display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 8px}img.av{display:block}.hero .av{border:3px solid #fff}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--dk);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;text-align:center;max-width:90%}.toast.show{opacity:1}
+@media (prefers-color-scheme:dark){:root{--bg:var(--tg-theme-bg-color,#0f1a15);--cd:var(--tg-theme-secondary-bg-color,#18271f);--tx:var(--tg-theme-text-color,#e6f0ea);--ht:var(--tg-theme-hint-color,#9fb3a8)}}
+</style>
+</head>
+<body>
+<header><div><h1>EcoUz</h1><small>Yashil kelajak — yashil O‘zbekiston uchun</small></div><div class="pts" id="pts">🪙 0</div></header>
+<main id="app"><p style="padding:20px">Yuklanmoqda…</p></main>
+<nav id="nav"></nav>
+<div class="toast" id="toast"></div>
+<script src="a1.js?v=1"></script>
+<script src="a2.js?v=1"></script>
+<script>setTimeout(function(){if(!window.__eco){var v=document.getElementById("app");if(v){v.innerHTML='<div style="padding:14px;color:#b3261e">Dastur yuklanmadi: a1.js yoki a2.js topilmadi yoki to‘liq emas.</div>'}}},2000)</script>
+</body>
+</html>const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#0b3d2e')}catch(e){}}
+const $=id=>document.getElementById(id);
+const TY=[['Plastik','🧴','Idishni chayib, qopqog‘ini ajrating va yassilab topshiring.',5],['Shisha','🍾','Idishni chayib, sindirmasdan alohida konteynerga soling.',7],['Qog‘oz','📰','Quruq saqlang, yog‘li yoki ho‘l qog‘ozni aralashtirmang.',3],['Metall','🥫','Banka va qopqoqlarni chayib, ezib topshiring.',5],['Organik','🍎','Oziq-ovqat qoldig‘ini alohida yig‘ing, bu kompost uchun xomashyo.',2],['Mato','👕','Toza va quruq matoni qopga solib topshiring.',6]];
+const REG=[['Toshkent shahri',41.2995,69.2401],['Toshkent viloyati',41,69.35],['Andijon',40.7821,72.3442],['Buxoro',39.7747,64.4286],['Farg‘ona',40.3842,71.7843],['Jizzax',40.1158,67.8422],['Namangan',40.9983,71.6726],['Navoiy',40.0844,65.3792],['Qashqadaryo',38.8606,65.7891],['Samarqand',39.627,66.975],['Sirdaryo',40.4897,68.7842],['Surxondaryo',37.2242,67.2783],['Xorazm',41.55,60.6333],['Qoraqalpog‘iston',42.4531,59.6103]];
+const SP={'Chinor':['t','Yosh ko‘chatni, ayniqsa issiq oylarda, muntazam sug‘oring. Atrofini chopib, begona o‘tdan tozalang.'],'Olma':['t','Quyoshli joy kerak. Yosh daraxtni muntazam sug‘oring. Qish oxirida quruq va ortiqcha shoxlarni kesing.'],'Archa':['t','Yosh paytida sug‘orishni kamaytirmang, keyin kam parvarish talab qiladi. Suv turib qoladigan joyga ekmang.'],'Boshqa daraxt':['t','Yosh ko‘chatni muntazam sug‘oring, atrofini begona o‘tdan tozalang, tanasi va ildizini shikastlamang.'],'Atirgul':['f','Kuniga kamida 6 soat quyosh kerak. Kamroq, lekin chuqur sug‘oring, barglariga suv tegizmang. Bahorda quruq shoxlarni kesing.'],'Lola':['f','Piyozi kuzda ekiladi, quyoshli joyni yoqtiradi. Gullagach, barglari o‘zi sarg‘ayguncha kesmang. Suv to‘planib qolmasin.'],'Binafsha':['f','Yarim soya va salqin joyni yoqtiradi. Tuproq nam tursin, lekin suv turib qolmasin. So‘lgan gullarni uzib turing.'],'Boshqa gul':['f','Quyosh va suv ehtiyojini o‘simlik turiga qarab aniqlang. Suv turib qolmasin, so‘lgan gullarni uzing.']};
+const SHOP=[['🌱','Ko‘chat kuponi',400],['👜','Eko-sumka',300],['📓','Qayta ishlangan daftar',200],['🥤','Qayta ishlatiladigan shisha',500],['🖼️','Profil ramkasi',100]];
+const QZ=[['Plastik shisha tabiatda taxminan necha yilda chiriydi?',['5 yil','50 yil','450 yil'],2],['Qaysi biri qayta ishlanadi?',['Shisha','Ishlatilgan salfetka','Sigaret'],0],['Daraxtlar nimani yutadi?',['Kislorod','Karbonat angidrid','Azot'],1],['Havo ifloslangan bo‘lsa PM2,5 qanday bo‘ladi?',['Past','Yuqori','Nol'],1],['Gulni qachon sug‘organ yaxshi?',['Tush paytida','Ertalab yoki kech','Faqat tunda'],1],['Organik chiqindidan nima olinadi?',['Kompost','Shisha','Plastik'],0],['Qog‘ozni qayta ishlash nimani tejaydi?',['Daraxtlarni','Toshni','Qumni'],0],['Eko-sumka nega foydali?',['Chiroyli','Polietilenni kamaytiradi','Og‘ir'],1],['PM2,5 nima?',['Mayda chang zarralari','Gaz turi','Suv bug‘i'],0],['Kuniga 1 daraxt ekilsa...',['Hech narsa','Yilda yuzlab daraxt bo‘ladi','Shahar kengayadi'],1]];
+const KEY='ecouz_v7';
+let S={c:0,e:0,cnt:0,log:[],pl:[],reg:0,pp:[],wc:0,bk:[],q:null,qb:0,st:{l:'',n:0},bd:'',ad:'',u:null,av:'',bought:[],wd:null};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+['log','pl','pp','bk','bought'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+if(!S.st||typeof S.st!=='object')S.st={l:'',n:0};
+const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5,today=()=>new Date().toISOString().slice(0,10),wk=()=>Math.floor((Date.now()/DAY-4)/7);
+const wt=t=>t.last===today(),dS=d=>Math.floor((Date.now()-new Date(d).getTime())/DAY);
+let tab='home',sel=null,air=null,tip=-1,WI=null,PI=null,AIM=[];
+(function(){const t=today(),y=new Date(Date.now()-DAY).toISOString().slice(0,10);if(S.st.l!==t){S.st={l:t,n:S.st.l===y?S.st.n+1:1};sv()}})();
+function toast(m,d){setTimeout(()=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)},d||0);try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}}
+const bd=()=>[['🌱','Birinchi o‘simlik',S.pl.length>0],['♻️','20 dona chiqindi',S.cnt>=20],['💧','Parvarishchi',S.wc>=5],['📸','Fotograf',S.pl.some(p=>p.ph.length)],['📍','Kashfiyotchi',S.pp.length>0],['🗺️','Xaritachi',S.pl.some(p=>p.loc)],['🧠','Bilimdon',S.qb>=5],['🔥','3 kun ketma-ket',S.st.n>=3]];
+const tasks=()=>{const t=[['Chiqindi topshir',S.log.some(l=>l.d===today())]];if(S.pl.length)t.push(['O‘simlikni sug‘or',S.pl.some(wt)]);t.push(['Havo sifatini ko‘r',S.ad===today()]);return t};
+const gain=n=>{S.c+=n;S.e+=n};
+function chk(){if(S.bd!==today()&&tasks().every(t=>t[1])){S.bd=today();gain(10);sv();toast('🎉 Kunlik vazifalar: +10 🪙',2800)}}
+function add(p){gain(p);sv();chk();const a=bd().filter(b=>b[2]),n=a.filter(b=>!S.bk.includes(b[1]));S.bk=a.map(b=>b[1]);sv();if(n.length)toast('🏅 Yangi nishon: '+n[0][1],1900)}
+function share(t){const l='https://t.me/share/url?url='+encodeURIComponent('https://t.me/ecouz_uz_bot')+'&text='+encodeURIComponent(t);try{if(tg&&tg.openTelegramLink){tg.openTelegramLink(l);return}}catch(e){}window.open(l,'_blank')}
+const invite=()=>share('EcoUz: chiqindi saralab, daraxt ekib tanga to‘pla!');
+const shareRes=()=>share('EcoUz bilan men '+S.cnt+' dona chiqindi saraladim, '+S.pl.length+' ta o‘simlik ekdim va '+S.e+' tanga yig‘dim!');
+const LV=[[0,'Yangi ishtirokchi'],[100,'Eko-boshlovchi'],[400,'Yashil faol'],[1000,'Eko-qahramon']];
+function lvi(c){let i=0;LV.forEach((l,k)=>{if(c>=l[0])i=k});const n=LV[i+1];return{name:LV[i][1],nx:n,pr:n?Math.round((c-LV[i][0])/(n[0]-LV[i][0])*100):100}}
+const TIPS=['Plastik shishani topshirishdan oldin chayib, yassilang: joy tejaladi.','Yosh o‘simlikka eng muhimi muntazam sug‘orish.','Ishlatmayotgan qurilmani rozetkadan uzing: elektr tejaladi.','Do‘konga o‘z sumkangiz bilan boring: bir martalik paketlar kamayadi.','Oziq-ovqat qoldig‘idan kompost qilish mumkin.','Shisha idishni sindirmasdan topshiring.','Havo yomon kunda deraza ochishdan oldin havo sifatini tekshiring.','Yog‘li qog‘ozni toza qog‘ozga aralashtirmang.','Gul va daraxtni haftada bir marta rasmga oling: o‘sishini ko‘rasiz.','Kichik odat katta farq qiladi: bugun bitta shisha topshiring.'];
+function pick(cb,mx,cam){const f=document.createElement('input');f.type='file';f.accept='image/*';if(cam)f.setAttribute('capture','environment');
+ f.onchange=()=>{const fl=f.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,(mx||240)/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.6))};im.src=r.result};r.readAsDataURL(fl)};f.click()}
+function consent(y){S.bot=y;sv();if(y&&tg&&tg.requestWriteAccess){try{tg.requestWriteAccess(ok=>{if(!ok){S.bot=false;sv();toast('Ruxsat berilmadi')}render()})}catch(e){}}render()}
+
+const JOBS=['O‘quvchi','Talaba','Ishchi','O‘qituvchi','Tadbirkor','Fermer','Uy bekasi','Nafaqada','Boshqa'];
+function onb(){
+ const t=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user,u=S.u||{},nm=u.name||(t?t.first_name:'');
+ return `<h2>👋 Keling, tanishaylik!</h2><div class="card"><p style="margin:0 0 10px">Bu ma’lumotlar faqat shu telefonda saqlanadi.</p>
+ <input id="on" maxlength="30" placeholder="Ismingiz" value="${esc(nm)}">
+ <input id="oa" type="number" inputmode="numeric" placeholder="Yoshingiz" value="${u.age||''}">
+ <select id="oj"><option value="">Kasbingiz</option>${JOBS.map(j=>`<option ${u.job===j?'selected':''}>${j}</option>`).join('')}</select>
+ <select id="or">${REG.map((r,i)=>`<option value="${i}" ${i==(u.reg!=null?u.reg:S.reg)?'selected':''}>${r[0]}</option>`).join('')}</select>
+ <input id="od" maxlength="40" placeholder="Tuman" value="${esc(u.dist||'')}">
+ <input id="op" maxlength="40" placeholder="Shahar yoki qishloq" value="${esc(u.place||'')}">
+ <button class="b" onclick="saveOb()">Saqlash 🚀</button><button class="b d" onclick="go('stat')">Keyinroq</button></div>`}
+function saveOb(){const n=$('on').value.trim(),a=parseInt($('oa').value);if(!n){toast('Ismingizni kiriting');return}if(!(a>=5&&a<=99)){toast('Yoshingizni kiriting');return}
+ const first=!S.u;S.u={name:n,age:a,job:$('oj').value,reg:+$('or').value,dist:$('od').value.trim(),place:$('op').value.trim()};S.reg=S.u.reg;sv();if(first)add(10);toast(first?'Xush kelibsiz! +10 🪙':'Saqlandi');tab='home';render()}
+
+function home(){
+ const P=S.u,u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user,L=lvi(S.e),T=tasks(),dn=T.filter(t=>t[1]).length,np=S.pl.filter(p=>!(p.ph[0]&&p.ph[0].w===wk())).length;
+ return `<div class="hero">${S.av?`<img class="av" src="${S.av}">`:''}<small>${P?'Salom, '+esc(P.name)+'! 👋':(u?'Salom, '+esc(u.first_name)+'!':'Salom!')}</small>${P&&(P.place||P.dist)?'<br><small>📍 '+esc([P.place,P.dist,REG[P.reg][0]].filter(x=>x).join(', '))+'</small>':''}<div class="coin">🪙 ${S.c}</div><b>${L.name}</b><div class="bar"><i style="width:${L.pr}%"></i></div><small>${L.nx?'Keyingi daraja: '+L.nx[1]+' — yana '+(L.nx[0]-S.e)+' tanga':'Eng yuqori daraja!'}</small><br><span class="chip">🔥 ${S.st.n} kun ketma-ket</span></div>
+ ${S.u?'':`<div class="card lk" onclick="go('onb')"><b>👋 Tanishaylik!</b><p>Ismingiz, yoshingiz va yashash joyingizni qo‘shing: +10 tanga</p></div>`}
+ ${S.bot===undefined?`<div class="card"><b>🤖 Bot bilan tanishamizmi?</b><p>Ruxsat bersangiz, bot haftalik eslatma yuboradi. Xohlamasangiz, ilova baribir ishlaydi.</p><div class="btns"><button class="s" onclick="consent(true)">Ha, tanishaylik</button><button class="s" style="background:var(--dk)" onclick="consent(false)">Hozir emas</button></div></div>`:''}
+ <div class="card"><b>📅 Bugungi vazifalar ${dn}/${T.length}</b>${T.map(t=>`<div class="task ${t[1]?'ok':''}">${t[1]?'✅':'⬜'} ${t[0]}</div>`).join('')}<p>Hammasini bajarsangiz: +10 tanga</p></div>
+ ${np?`<div class="card lk" onclick="go('plant')"><b>📸 Haftalik rasm kerak</b><p>${np} ta o‘simlik uchun bu hafta rasm yuklanmagan</p></div>`:''}
+ <div class="card"><p style="margin:0">💡 ${TIPS[Math.floor(Date.now()/DAY)%TIPS.length]}</p></div>
+ <h2>Nima qilamiz?</h2>
+ <div class="grid"><button class="act" onclick="go('waste')"><span>♻️</span>Chiqindi</button><button class="act" onclick="go('plant')"><span>🌱</span>O‘simlik</button><button class="act" onclick="go('air')"><span>🌫️</span>Havo</button></div>
+ <div class="card lk" onclick="go('quiz')"><b>🧠 Haftalik test</b><p>${S.q&&S.q.w===wk()?'Bu hafta topshirildi: '+S.q.s+'/5':'5 ta savol, har to‘g‘ri javob uchun 5 tanga'}</p></div>
+ <div class="card lk" onclick="go('pts')"><b>📍 Chiqindi punktlari</b><p>Qishloq va shaharchadagi joylarni toping yoki qo‘shing</p></div>
+ <div class="card lk" onclick="go('shop')"><b>🛍 Do‘kon</b><p>Tangalaringizni sovg‘alarga almashtiring</p></div>
+ <div class="card lk" onclick="go('ai')"><b>🤖 AI maslahatchi</b><p>Gul, daraxt va chiqindi bo‘yicha savol bering</p></div>
+ <p class="sm" style="text-align:center">EcoUz v7</p>`}
+
+function waste(){
+ const t=TY.find(x=>x[0]===sel),dn=S.wd&&S.wd.d===today()?S.wd.n:0;
+ return `<h2>Nima topshirmoqchisiz?</h2><div class="grid">${TY.map(x=>`<div class="ty ${x[0]===sel?'on':''}" onclick="sel='${x[0]}';WI=null;render()"><span>${x[1]}</span>${x[0]}<br><small>${x[3]} 🪙</small></div>`).join('')}</div>
+ ${t?`<div class="card"><p style="margin:0 0 8px">${t[2]}</p><p style="margin:0 0 8px"><b>1 dona = ${t[3]} tanga.</b> Har bir chiqindini rasmga oling (1 rasm = 1 dona). Bugun yana ${10-dn} ta mumkin.</p><button class="b d" style="margin:0" onclick="wpick()">📷 Rasmga olish</button><div class="sm" id="wst" style="margin:8px 0">${WI?'✅ Rasm tayyor':''}</div><button class="b" style="margin:0" onclick="subW()">Topshirdim</button></div>`:'<div class="emp">Chiqindi turini tanlang</div>'}
+ <h2>Oxirgi topshirishlar</h2>${S.log.length?S.log.slice(0,5).map(l=>`<div class="card row"><span>${esc(l.n)} · 1 dona</span><span class="tag">+${l.p} 🪙</span></div>`).join(''):'<div class="emp">Hali topshirmadingiz</div>'}
+ <p class="sm">Jami: ${S.cnt} dona</p><button class="b d" onclick="go('pts')">📍 Chiqindi punktlari</button>`}
+function wpick(){pick(im=>{WI=im;$('wst').textContent='✅ Rasm tayyor'},240,true)}
+function subW(){const t=TY.find(x=>x[0]===sel);if(!t)return;if(!WI){toast('Avval rasmga oling');return}
+ const d=today();if(!S.wd||S.wd.d!==d)S.wd={d:d,n:0};if(S.wd.n>=10){toast('Bugungi limit tugadi (10 ta)');return}
+ S.wd.n++;S.cnt++;S.log.unshift({n:sel,p:t[3],d:d});S.log=S.log.slice(0,20);add(t[3]);toast('+'+t[3]+' 🪙');sel=null;WI=null;render()}function pcard(t,i){
+ const d=dS(t.last||t.date),nd=d>=3&&!wt(t),ph=t.ph[0]&&t.ph[0].w===wk();
+ return `<div class="card"><div class="row"><b>${t.k==='f'?'🌸':'🌳'} ${esc(t.sp)}${t.name?' · '+esc(t.name):''}</b><span class="tag ${nd?'w':''}">${nd?'Sug‘orish kerak':'Yaxshi'}</span></div>
+ <p>Ekilganiga ${dS(t.date)} kun · haftalik rasm: ${ph?'bor ✓':'kerak'}</p>${t.ph.length?'<div class="ths">'+t.ph.slice(0,3).map(p=>`<img class="th" src="${p.img}">`).join('')+'</div>':''}
+ <div class="btns"><button class="s" ${wt(t)?'disabled':''} onclick="water(${i})">💧 Sug‘ordim</button><button class="s" ${ph?'disabled':''} onclick="photo(${i})">📸 Rasm</button>${t.loc?`<button class="s" onclick="mapv(${i})">🗺️ Xarita</button>`:`<button class="s" onclick="loc(${i})">📍 Joy</button>`}<button class="s" style="background:var(--dk)" onclick="tip=tip===${i}?-1:${i};render()">💡 Maslahat</button></div>
+ ${tip===i?`<p style="margin-top:10px">${SP[t.sp][1]}<br><span class="sm">Umumiy maslahat (AI emas). Iqlimingizga moslang.</span></p>`:''}</div>`}
+function plant(){
+ const o=k=>Object.keys(SP).filter(x=>SP[x][0]===k).map(x=>`<option>${x}</option>`).join('');
+ return `<h2>Ekdim</h2><div class="card"><select id="sp"><optgroup label="Daraxt (+50 tanga)">${o('t')}</optgroup><optgroup label="Gul (+20 tanga)">${o('f')}</optgroup></select><input id="nm" maxlength="30" placeholder="Joyi yoki izoh (ixtiyoriy)"><button class="b d" style="margin:0" onclick="ppick()">📷 Rasmga olish (shart)</button><div class="sm" id="pst" style="margin:8px 0">${PI?'✅ Rasm tayyor':''}</div><button class="b" style="margin:0" onclick="addP()">Qo‘shish</button></div>
+ <h2>Mening o‘simliklarim</h2>${S.pl.length?S.pl.map(pcard).join(''):'<div class="emp">Birinchi daraxt yoki gulingizni qo‘shing</div>'}
+ <p class="sm">Har hafta rasm yuklang: parvarishingiz isboti bo‘ladi. Rasm va joylashuv faqat shu telefonda saqlanadi.</p>`}
+function ppick(){pick(im=>{PI=im;$('pst').textContent='✅ Rasm tayyor'},240,true)}
+function addP(){if(!PI){toast('Avval rasmga oling');return}const s=$('sp').value,k=SP[s][0],p=k==='f'?20:50;
+ const t={sp:s,k:k,name:$('nm').value.trim(),date:today(),last:null,ph:[{w:wk(),img:PI}],loc:null};S.pl.unshift(t);PI=null;add(p);toast('+'+p+' 🪙');render();
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(g=>{t.loc={a:g.coords.latitude,o:g.coords.longitude};sv();if(tab==='plant')render()},()=>{},{timeout:8000})}
+function water(i){const t=S.pl[i];if(wt(t))return;t.last=today();S.wc++;add(5);toast('+5 🪙');render()}
+function photo(i){pick(im=>{const t=S.pl[i];t.ph.unshift({w:wk(),img:im});t.ph=t.ph.slice(0,4);add(10);toast('📸 +10 🪙');render()},240,true)}
+function loc(i){if(!navigator.geolocation){toast('Joylashuv mavjud emas');return}navigator.geolocation.getCurrentPosition(p=>{S.pl[i].loc={a:p.coords.latitude,o:p.coords.longitude};add(0);toast('📍 Saqlandi');render()},()=>toast('Joylashuvga ruxsat bering'),{timeout:10000})}
+function mapv(i){const l=S.pl[i].loc,u='https://www.openstreetmap.org/?mlat='+l.a+'&mlon='+l.o+'#map=18/'+l.a+'/'+l.o;try{if(tg&&tg.openLink){tg.openLink(u);return}}catch(e){}window.open(u,'_blank')}
+
+const rs=()=>`<select onchange="S.reg=+this.value;sv();air=null;render()">${REG.map((r,i)=>`<option value="${i}" ${i==S.reg?'selected':''}>${r[0]}</option>`).join('')}</select>`;
+const lv=p=>p<=12?['Yaxshi','#1e8e5a','Havo toza, ochiq havoda sayr qilish mumkin.']:p<=35.4?['O‘rtacha','#d4a017','Sezgir odamlar ehtiyot bo‘lsin.']:p<=55.4?['Sezgirlar uchun zararli','#e67e22','Bolalar, keksalar va astma kasallari tashqarida kamroq bo‘lsin.']:p<=150?['Zararli','#c0392b','Ochiq havodagi mashg‘ulotlarni cheklang, niqob taqing.']:['Xavfli','#7b241c','Imkon qadar uyda qoling, derazalarni yoping.'];
+async function ldAir(){const r=S.reg,R=REG[r];air={ld:1};
+ try{const j=await (await fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+R[1]+'&longitude='+R[2]+'&current=pm2_5,pm10&timezone=auto')).json();
+  if(S.reg!==r)return;const c=j.current;if(c.pm2_5==null)throw 0;air={p:c.pm2_5,q:c.pm10,t:c.time};S.ad=today();sv();chk()}catch(e){if(S.reg!==r)return;air={er:1}}
+ if(tab==='air')render()}
+function airV(){
+ let b;if(!air){ldAir();b='<div class="emp">Yuklanmoqda…</div>'}else if(air.ld)b='<div class="emp">Yuklanmoqda…</div>';else if(air.er)b='<div class="emp">Ma’lumotni olib bo‘lmadi. Internetni tekshiring.</div><button class="b" onclick="air=null;render()">Qayta urinish</button>';
+ else{const p=air.p,L=lv(p),x=p/5;b=`<div class="card"><p>PM2,5 · hozir</p><div class="big" style="color:${L[1]}">${Math.round(p)} <span class="sm">mkg/m³</span></div><div style="margin:10px 0"><span class="tag" style="background:${L[1]}22;color:${L[1]}">${L[0]}</span></div><p style="margin:0 0 6px">${x>1?'JSST yillik tavsiyasidan (5 mkg/m³) <b>'+x.toFixed(1)+' barobar</b> yuqori.':'JSST yillik tavsiyasi (5 mkg/m³) doirasida.'}</p><p>${L[2]}</p><p class="sm" style="margin-top:8px">PM10: ${Math.round(air.q)} mkg/m³ · ${esc(String(air.t||'').replace('T',' '))}</p><p class="sm">Ma’lumot model asosida (Open-Meteo), viloyat markazi uchun. Aniq monitoring stansiyasi o‘lchovi emas.</p></div>`}
+ return `<h2>Havo sifati</h2>${rs()}${b}`}
+
+function ptsV(){const L=S.pp.filter(p=>p.r===S.reg);
+ return `<h2>Chiqindi punktlari</h2>${rs()}<div class="card"><p style="margin:0 0 8px">Punkt qo‘shing (+20 tanga)</p><input id="pd" maxlength="40" placeholder="Tuman (masalan: Bog‘ot tumani)"><input id="pq" maxlength="40" placeholder="Shaharcha yoki qishloq nomi"><select id="pt"><option>Hamma turi</option>${TY.map(t=>`<option>${t[0]}</option>`).join('')}</select><input id="pm" maxlength="60" placeholder="Mo‘ljal (masalan: maktab yonida)"><button class="b" style="margin:0" onclick="addPt()">Punkt qo‘shish</button></div>
+ <h2>${REG[S.reg][0]}: ${L.length} ta punkt</h2>${L.length?L.map(p=>`<div class="card"><b>♻️ ${esc(p.d)}${p.q?', '+esc(p.q):''}</b> · ${esc(p.t)}<p>${esc(p.m)}</p></div>`).join(''):'<div class="emp">Bu hududda hali punkt yo‘q</div>'}`}
+function addPt(){const d=$('pd').value.trim();if(!d){toast('Tuman nomini kiriting');return}
+ S.pp.unshift({r:S.reg,d:d,q:$('pq').value.trim(),t:$('pt').value,m:$('pm').value.trim()});add(20);toast('+20 🪙');render()}
+
+const QS=()=>[0,1,2,3,4].map(i=>QZ[(wk()*5+i)%QZ.length]);
+function quiz(){if(S.q&&S.q.w===wk())return `<div class="card"><b>🧠 Haftalik test</b><p>Bu hafta natijangiz: <b>${S.q.s}/5</b>. Keyingi test keyingi haftada!</p></div>`;
+ return `<h2>🧠 Haftalik test</h2>${QS().map((q,i)=>`<div class="card"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label style="display:block;padding:8px 0"><input type="radio" name="q${i}" value="${j}" style="width:auto;margin:0 8px 0 0">${o}</label>`).join('')}</div>`).join('')}<button class="b" onclick="subQ()">Yuborish</button>`}
+function subQ(){let s=0;QS().forEach((q,i)=>{const c=document.querySelector('input[name=q'+i+']:checked');if(c&&+c.value===q[2])s++});S.q={w:wk(),s:s};S.qb+=s;add(s*5);toast('+'+(s*5)+' 🪙');render()}
+
+function shop(){return `<div class="card"><b>🛍 Do‘kon</b><p>Sizda: 🪙 ${S.c}. Hamkor chegirmalari tez kunda.</p></div>${SHOP.map((s,i)=>`<div class="card row"><span style="font-size:30px">${s[0]}</span><div style="flex:1"><b>${s[1]}</b><p>${s[2]} 🪙</p></div><button class="s" onclick="buy(${i})">Olish</button></div>`).join('')}${S.bought.length?`<div class="card"><b>Olinganlar</b><p>${S.bought.map(esc).join(', ')}</p></div>`:''}`}
+function buy(i){const s=SHOP[i];if(S.c<s[2]){toast('Tanga yetmaydi');return}S.c-=s[2];S.bought.push(s[1]);sv();toast('✅ '+s[1]+' olindi');render()}
+
+function ai(){return `<div class="card"><b>🤖 AI maslahatchi</b><p>Gul, daraxt yoki chiqindi haqida so‘rang. To‘liq AI keyinroq ulanadi.</p>${AIM.map(m=>`<div class="card" style="margin:8px 0;${m[0]?'background:var(--g);color:#fff':''}">${esc(m[1])}</div>`).join('')}<input id="aq" placeholder="Savolingiz…" style="margin-top:10px"><button class="b" style="margin:0" onclick="askAI()">Yuborish</button></div>`}
+function askAI(){const q=$('aq').value.trim();if(!q)return;const l=q.toLowerCase();let a='AI server hali ulanmagan. Gul yoki daraxt nomini yozing (masalan: atirgul), parvarishi haqida aytaman.';
+ for(const k in SP){if(l.indexOf(k.toLowerCase())>=0){a=SP[k][1];break}}
+ if(/chiqindi|plastik|shisha|qog/.test(l))a='Chiqindini turiga ajrating: plastik, shisha, qog‘oz, metall va organik alohida. Idishni chayib, quruq topshiring.';
+ AIM.push([1,q],[0,a]);render()}
+
+function cert(){const t=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user,nm=S.u&&S.u.name?S.u.name:(t?t.first_name:'Do‘st'),L=lvi(S.e);
+ return `<div class="card" style="text-align:center;border:3px double var(--g)"><small>EcoUz</small><h2 style="font-size:24px;margin:6px 0">SERTIFIKAT</h2><p>Ushbu sertifikat</p><div style="font-size:26px;font-weight:700;color:var(--g);margin:8px 0">${esc(nm)}</div><p>tabiatni asrashdagi faolligi uchun <b>“${L.name}”</b> darajasiga erishgani munosabati bilan topshirildi.</p><p class="sm" style="margin-top:12px">🪙 ${S.e} · 🌱 ${S.pl.length} · ♻️ ${S.cnt} dona<br>${new Date().toLocaleDateString('uz')}</p></div><button class="b" onclick="share('Men EcoUz’da “'+lvi(S.e).name+'” darajasiga erishdim! 🌿')">📤 Ulashish</button>`}
+
+function stat(){
+ const P=S.u,t=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user,L=lvi(S.e),B=bd(),n=B.filter(b=>b[2]).length;
+ return `<div class="card" style="text-align:center">${S.av?`<img class="av" src="${S.av}">`:'<div class="av">👤</div>'}<b style="font-size:20px">${P?esc(P.name)+', '+P.age:(t?esc(t.first_name):'Do‘st')}</b>${P?'<p>'+esc([P.job,P.place,P.dist,REG[P.reg][0]].filter(x=>x).join(' · '))+'</p>':'<p>Ma’lumotlaringizni qo‘shing</p>'}
+ <div class="btns" style="justify-content:center"><button class="s" onclick="apick()">📷 Rasm qo‘yish</button><button class="s" style="background:var(--dk)" onclick="go('onb')">✏️ O‘zgartirish</button></div><p class="sm" style="margin-top:8px">Rasm va ma’lumotlar faqat shu telefonda saqlanadi.</p></div>
+ <h2>Natijalarim</h2><div class="stats"><div class="stat"><b>🪙 ${S.c}</b>tanga</div><div class="stat"><b>${S.cnt}</b>dona chiqindi</div><div class="stat"><b>${S.pl.length}</b>o‘simlik</div><div class="stat"><b>${S.pp.length}</b>kiritilgan punkt</div></div>
+ <div class="card"><p style="margin:0">Darajangiz</p><b style="font-size:18px">${L.name}</b></div>
+ <h2>Nishonlar ${n}/${B.length}</h2><div class="bds">${B.map(b=>`<div class="bg ${b[2]?'':'off'}"><span>${b[0]}</span>${b[1]}</div>`).join('')}</div>
+ ${S.e>=400?`<button class="b d" onclick="go('cert')">🎓 Sertifikatim</button>`:`<p class="sm" style="margin-top:10px">🎓 Sertifikat “${LV[2][1]}” darajasida (400 tanga) ochiladi</p>`}
+ <button class="b" onclick="invite()">🤝 Do‘st taklif qilish</button><button class="b d" onclick="shareRes()">📤 Natijani ulashish</button>
+ <button class="b d" onclick="consent(${!S.bot})">🔔 Bot xabarlari: ${S.bot?'yoqilgan (o‘chirish)':'o‘chiq (yoqish)'}</button>`}
+function apick(){pick(im=>{S.av=im;sv();render()},200,false)}
+
+const TABS=[['home','🏠','Bosh'],['waste','♻️','Chiqindi'],['plant','🌱','O‘simlik'],['air','🌫️','Havo'],['stat','👤','Profil']];
+const PAR={onb:'stat',cert:'stat',quiz:'home',pts:'waste',shop:'home',ai:'home'};
+const VIEWS={home:home,waste:waste,plant:plant,air:airV,stat:stat,onb:onb,quiz:quiz,pts:ptsV,shop:shop,ai:ai,cert:cert};
+function go(t){tab=t;render();window.scrollTo(0,0)}
+function render(){const m=PAR[tab]||tab;
+ $('nav').innerHTML=TABS.map(x=>`<button class="${x[0]===m?'on':''}" onclick="go('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('');
+ $('app').innerHTML=VIEWS[tab]();$('pts').textContent='🪙 '+S.c}
+render();window.__eco=1;
